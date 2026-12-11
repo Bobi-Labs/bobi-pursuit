@@ -16,8 +16,8 @@
   --ink-2: #6b4a3a;
   --rule: #cdb7a0;
   --lit: #38844a;        /* brand pad, light ground */
-  --display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
-  --read: "Newsreader", Georgia, serif;
+  --display: var(--font-display), "Segoe UI", system-ui, sans-serif;
+  --read: var(--font-read), Georgia, serif;
 
   min-height: 100dvh;
   background: var(--paper);

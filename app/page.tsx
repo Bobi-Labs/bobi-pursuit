@@ -1,3 +1,4 @@
+import { Familjen_Grotesk, Newsreader } from "next/font/google";
 import { Landing } from "@/components/landing";
 import "./landing.css";
 
@@ -34,20 +35,21 @@ const THEME_BEFORE_PAINT =
   "t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}" +
   "document.documentElement.setAttribute('data-theme',t)}catch(e){}";
 
+/* Brand fonts via next/font, as the Bobi Labs kit does. It downloads them at
+ * BUILD time and serves them from this site, which matters twice: the
+ * production CSP is font-src 'self' (a Google Fonts <link> was blocked live on
+ * 12-11 and fell back to system faces), and the exported app has to keep
+ * working offline. Cost: a local build needs the network once. */
+const display = Familjen_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
+const read = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-read", display: "swap" });
+
 export default function Home() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: ROUTE_BEFORE_PAINT + THEME_BEFORE_PAINT }} />
-      {/* Brand fonts (Familjen Grotesk, Newsreader). This page alone loads them
-          from Google Fonts; the app stays dependency-free and offline-capable,
-          and without the network this page falls back to system faces cleanly. */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
-      />
-      <Landing />
+      <div className={display.variable + " " + read.variable}>
+        <Landing />
+      </div>
     </>
   );
 }

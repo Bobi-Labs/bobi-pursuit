@@ -108,7 +108,7 @@ export function AddJobSheet({
       subtitle={
         prefill
           ? // Blunt on purpose: arriving from the plugin the form looks finished,
-            // and the operator closed the tab believing the job was already on
+            // and the maintainer closed the tab believing the job was already on
             // the board. "Then save" was too soft for a step that is the whole
             // difference between a captured job and a lost one.
             `From ${prefill.source} — nothing is saved yet. Check it over, then press Save & score.`

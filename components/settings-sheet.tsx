@@ -784,7 +784,7 @@ export function SettingsSheet({
             {/* Replaying the walkthrough required deleting your entire board.
                 `resetTourSeen` existed but its only caller was the wipe handler,
                 so the sole route back to the tour was destroying the thing the
-                tour explains. The operator hit exactly this: told the tour had
+                tour explains. The maintainer hit exactly this: told the tour had
                 gained four stops, hard-refreshed, and saw nothing — because the
                 seen-flag had been set days earlier and nothing in the product
                 could clear it. */}

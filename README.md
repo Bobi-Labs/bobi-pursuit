@@ -1,20 +1,19 @@
 <div align="center">
 
-# Bobi·Pursuit
+<img src="./docs/header.png" alt="Bobi-Pursuit" width="100%">
 
-**A local-first job pipeline.** Capture postings from anywhere, triage them on a
-board, and score them against *your* profile instead of reading every one.
+**Capture job postings in one click, score them against your own profile, and triage them on a board that lives in your browser.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2b1610.svg?labelColor=6b4a3a)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-2b1610.svg?labelColor=6b4a3a)](https://nextjs.org)
-[![No backend](https://img.shields.io/badge/backend-none-2b1610.svg?labelColor=6b4a3a)](#your-data)
-[![Data](https://img.shields.io/badge/your%20data-stays%20in%20your%20browser-2b1610.svg?labelColor=6b4a3a)](#your-data)
+[![No backend](https://img.shields.io/badge/backend-none-2b1610.svg?labelColor=6b4a3a)](#your-data-and-privacy)
+[![Data](https://img.shields.io/badge/your%20data-stays%20in%20your%20browser-2b1610.svg?labelColor=6b4a3a)](#your-data-and-privacy)
 
 ### [→ Try it now](https://pursuit.bobilabs.dev)
 
 No account. No server. No database. Nothing to sign up for.
 
-<img src="./docs/02-board.png" alt="The Bobi-Pursuit overview: ten captured jobs, six needing review, each scored against your own tracks with the reasoning shown." width="100%">
+<img src="./docs/01-landing.png" alt="The Bobi-Pursuit landing page: three sample roles with the same fit score, ranked differently." width="100%">
 
 </div>
 
@@ -33,10 +32,10 @@ you already decided, and losing a genuinely good role in a pile of near-misses.
 
 Bobi·Pursuit does the boring half:
 
-- **Capture** — one click from any job page, wherever you found it.
-- **Deduplicate** — the same posting from three sources is one card.
-- **Score** — against a profile you write, with the reasoning shown.
-- **Triage** — a board with clear columns and no ceremony.
+- **Capture**: one click from any job page, wherever you found it.
+- **Deduplicate**: the same posting from three sources is one card.
+- **Score**: against a profile you write, with the reasoning shown.
+- **Triage**: a board with clear columns and no ceremony.
 
 It does not apply for you, write your cover letters, or email anyone. You stay
 in the loop for everything that matters.
@@ -44,6 +43,11 @@ in the loop for everything that matters.
 ---
 
 ## What it looks like
+
+**Overview.** What needs attention: counts for each stage and the best-scoring
+jobs waiting for review. Shown here with the built-in sample data.
+
+<img src="./docs/02-board.png" alt="The Bobi-Pursuit overview with sample data: twelve captured, six to review, two promoted, and the top jobs to review with their fit scores." width="100%">
 
 **Triage board.** Promote what is worth an afternoon, skip the rest. Nothing
 moves on its own.
@@ -61,9 +65,9 @@ and the posting itself.
 
 | | What you get | What it costs | What you need |
 |---|---|---|---|
-| **Free / local** — this repo | Capture, dedupe, kanban triage, rule-based scoring, export/import | Nothing | A browser |
-| **Bring your own key** — this repo | Everything above, plus LLM scoring that reads a posting properly instead of matching keywords | Your own API usage, typically cents per hundred jobs | An Anthropic API key, stored in your browser and sent only to Anthropic |
-| **Self-host** — *not in this repo* | Everything above, plus scheduled scrapers, cron polling, and a database shared across devices | Hosting, plus API usage | A server, a database, and the hosted edition |
+| **Free / local** (this repo) | Capture, dedupe, kanban triage, rule-based scoring, export/import | Nothing | A browser |
+| **Bring your own key** (this repo) | Everything above, plus LLM scoring that reads a posting properly instead of matching keywords | Your own API usage, under a cent a job | An Anthropic API key, stored in your browser and sent only to Anthropic |
+| **Self-host** (*not in this repo*) | Everything above, plus scheduled ingestion from job-board APIs and feeds, and a database shared across devices | Hosting, plus API usage | A server, a database, and the hosted edition |
 
 **The first two rows are what this repository is**, and they are a complete
 product rather than a demo. The third row describes the hosted edition, which is
@@ -139,21 +143,19 @@ unfamiliar. It sends the same parameters to the same URL.
 
 Install it from the store for your browser:
 
-- **Chrome, Edge, Brave, Arc** — <https://chromewebstore.google.com/detail/imeiijihiifnfdancfojmelbnfpmfllb>
-- **Firefox** — <https://addons.mozilla.org/en-US/firefox/addon/bobi-pursuit-capture/>
+- **Chrome, Edge, Brave, Arc**: <https://chromewebstore.google.com/detail/imeiijihiifnfdancfojmelbnfpmfllb>
+- **Firefox**: <https://addons.mozilla.org/en-US/firefox/addon/bobi-pursuit-capture/>
 
 Source is in
 [`extension/`](https://github.com/Bobi-Labs/bobi-pursuit/tree/main/extension).
 It is MIT too, it defaults to this free app with no account, and it reads a page
-only when you click. (Absolute URL on purpose: this README is the root README of
-the public repo but lives one level down in the private tree, so a relative link
-would be correct in exactly one of the two places.)
+only when you click.
 
 Capture is always explicit. Nothing is read from a page until you click.
 
 ---
 
-## Your data
+## Your data and privacy
 
 Everything is stored in your browser's `localStorage` under a single key. That
 has one obvious consequence worth stating plainly: **clearing your browser data
@@ -192,13 +194,13 @@ A track is something you define:
 
 | Field | What it does |
 |---|---|
-| **Name** | What you call this search — "Contract React work", "Senior product roles" |
+| **Name** | What you call this search, such as "Contract React work", "Senior product roles" |
 | **Description** | Plain English: the work you actually want. This is what a model reads |
 | **Keywords** | The words that signal it. Hits in a job *title* count double |
 | **Exclusions** | Deal-breakers for this track specifically |
 
-Onboarding offers eight editable presets, so you are not staring at an empty
-box. Edit them; they are yours.
+Onboarding offers thirteen editable presets and a blank one, so you are not
+staring at an empty box. Edit them; they are yours.
 
 Each track gets its own fit score and its own reasoning. The headline number on
 a card is the **best** of them, and the card shows which track earned it. A job
@@ -229,7 +231,7 @@ anything.
 
 Two things, and both are real limits rather than upsells.
 
-**It cannot scrape job boards.** Not "does not yet" — cannot. Client-side
+**It cannot scrape job boards.** Not "does not yet": cannot. Client-side
 scraping is blocked twice over: browsers refuse cross-origin requests unless the
 target site opts in, and job boards do not opt in. Even routing around that,
 every large board blocks datacenter IP ranges, so a hosted scraper gets a 403
@@ -267,9 +269,9 @@ a frozen empty document as its server snapshot.
 
 ## License
 
-**MIT** — see [LICENSE](./LICENSE). Fork it, ship it, sell it.
+**MIT**. See [LICENSE](./LICENSE). Fork it, ship it, sell it.
 
 The licence covers the code only. The names and branding are not licensed with
-it — see [TRADEMARK.md](./TRADEMARK.md). Please ship your fork under your own name.
+it; see [TRADEMARK.md](./TRADEMARK.md). Please ship your fork under your own name.
 
 Built by [Bobi Labs](https://bobilabs.dev).

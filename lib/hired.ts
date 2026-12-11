@@ -1,7 +1,7 @@
 /**
  * The end of a job hunt.
  *
- * Deliberately NOT a pipeline status, which was the operator's call and the
+ * Deliberately NOT a pipeline status, which was the maintainer's call and the
  * right one. A `hired` bucket would sit on the board forever holding exactly
  * one card, and every other column would keep implying there is more triaging
  * to do. Getting the job is not another column — it is the thing the board was

@@ -1,8 +1,8 @@
 /* The landing at `/` (variant B, picked 12-11). Scoped under .mk so none of it
  * reaches the app, which keeps its own tokens in globals.css.
  *
- * BOBI LABS BRAND (source: C:/dev/bobilabs-dev/docs/brand/README.md and that
- * site's app/globals.css, the estate's single brand source since 2026-12-11).
+ * BOBI LABS BRAND (source: the Bobi Labs brand guide and that
+ * site's app/globals.css, the single brand source since 2026-12-11).
  * Values copied, not adapted. Two rules shape how they're used:
  *   - Terracotta is the rare accent and NEVER the words; it lives in the mark's
  *     leaf. So nothing on this page is terracotta.

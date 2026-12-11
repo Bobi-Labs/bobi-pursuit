@@ -1,11 +1,11 @@
-/* The front door at `/`: round-1 variant B, the operator's pick (12-11).
+/* The front door at `/`.
  *
  * It sells one idea, the one the product actually runs on: job boards rank by
  * fit alone, so good roles tie, and Pursuit ranks by fit times how much you'd
  * stand out. Three sample rows that all score 72 on fit prove it in one glance.
  *
  * Companies are the fictional sample set from lib/seed, so no real employer and
- * nothing from the operator's own pipeline appears on a public page. Scores are
+ * nothing from the maintainer's own pipeline appears on a public page. Scores are
  * illustrative of the rule, and the page says these are sample roles.
  *
  * A server component with no state: it prerenders to plain HTML, which is what a
@@ -50,8 +50,8 @@ export function Landing() {
         <section className="mk-hero">
           <h1 className="mk-h1 mk-formula">fit &times; stand&#8209;out</h1>
           <p className="mk-lede">
-            Job boards rank by fit alone, so good roles tie. Pursuit also asks whether you&rsquo;d beat the other
-            applicants, and ranks by both.
+            Job boards rank by fit alone, so good roles tie. The self-hosted edition of Pursuit also scores whether
+            you&rsquo;d stand out from the other applicants, and ranks by both. The free app here scores fit.
           </p>
 
           <div className="mk-rows">

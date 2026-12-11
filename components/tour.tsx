@@ -11,7 +11,7 @@
  * tab, and three on the board itself. An earlier version had seven read from the
  * same box in the middle of the same unchanging page — a slideshow with a Next
  * button, not a tour. A later one had five and named each tab without ever
- * teaching the board, which the operator caught: it stopped on Pipeline and then
+ * teaching the board, which the maintainer caught: it stopped on Pipeline and then
  * never explained how to use it. The three board stops each ring one column and
  * name the single action that moves a card out of it.
  *
@@ -30,7 +30,7 @@
  * *describing* the subject in prose is still a slideshow: two stops ended up
  * saying the thing was "behind this card", one stop's comment justified its
  * corner on the theory that "the empty corner drags the eye up to it", and the
- * operator's note after using it was that it was not clear the card was talking
+ * maintainer's note after using it was that it was not clear the card was talking
  * about the page he was on. It was not, because nothing on screen said so.
  *
  * Pointing at the element let the copy shrink from **279 words to 86** across
@@ -163,7 +163,7 @@ export interface TourStop {
    * This is the field that turned the tour from a slideshow into a tour. Before
    * it, the card navigated to the right tab and then described its subject in
    * prose — two stops literally said the thing was "behind this card", which is
-   * copy compensating for a missing pointer, and the operator's note was that it
+   * copy compensating for a missing pointer, and the maintainer's note was that it
    * was not clear the card was even talking about the page he was on. Now the
    * element is cut out of the scrim and ringed, so the card can stop describing
    * location and just say what the thing is for.

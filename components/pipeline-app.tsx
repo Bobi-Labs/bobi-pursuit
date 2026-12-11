@@ -595,7 +595,7 @@ export default function PipelineApp({
    *
    * Each stop names the tab it is about and this puts that tab on screen behind
    * the card. Without it the tour is five boxes read over one unchanging page,
-   * which is what the operator called useless, and fairly: a stop about the
+   * which is what the maintainer called useless, and fairly: a stop about the
    * Pipeline that never shows you the Pipeline is a paragraph, not a tour.
    *
    * No loop risk: `showTab` sets `tab` synchronously, so the next run of this
@@ -672,7 +672,7 @@ export default function PipelineApp({
     }
     // Everyone else: anyone already holding a board never opens onboarding, so
     // without this they would never see the tour at all. That is most existing
-    // users, and it was the first thing the operator hit after the tour shipped.
+    // users, and it was the first thing the maintainer hit after the tour shipped.
     startTour();
   }, [status.loaded, doc.jobs.length, profiles, startTour]);
 
@@ -708,11 +708,12 @@ export default function PipelineApp({
         <div aria-hidden className="banner-grid absolute inset-0 opacity-50" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-400/80">
+            <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Bobi Labs · local-first
             </div>
-            <h1 className="text-2xl font-bold -tracking-[0.02em]">
-              Bobi<span className="text-emerald-400">·</span>Pursuit
+            <h1 className="flex items-center gap-2 text-2xl font-semibold -tracking-[0.02em]">
+              <img src="/brand/bobi-mark.svg" alt="" className="h-[1.3em] w-auto" />
+              Bobi-Pursuit
             </h1>
             {/* Counts only. "No accounts · no server of ours" used to trail
                 them, one line under a banner that already says LOCAL-FIRST —
@@ -825,7 +826,7 @@ export default function PipelineApp({
 
       {/* ═══ who made this ═══
           Placed between the banner and the tabs, in the empty run of space the
-          operator pointed at, and deliberately quiet: small type, muted colour,
+          maintainer pointed at, and deliberately quiet: small type, muted colour,
           no button styling. It is the only outbound set in the app that is not
           about the reader's own job hunt, and a job seeker opening this at
           11pm should not be sold to. Each link is null-checked so a fork can
@@ -1266,7 +1267,7 @@ function PipelinePanel({
         <span className="hidden h-4 w-px bg-border sm:block" />
 
         {/* Sort sat behind `ml-auto`, alone at the far right of the row while
-            every other control was grouped left. The operator did not find it
+            every other control was grouped left. The maintainer did not find it
             for weeks — a control pushed away from its peers reads as decoration,
             not as something you can press. It sits with the filters now. */}
         <ViewToggle value={sort} options={SORTS} onChange={onSort} />
@@ -1285,7 +1286,7 @@ function PipelinePanel({
            * It used to render one centred call to action and nothing else,
            * which meant the four columns did not exist in the single state
            * every new user is in — and the tour's three board stops had
-           * nothing to ring and nothing to explain. The operator hit exactly
+           * nothing to ring and nothing to explain. The maintainer hit exactly
            * that: step 3 of 9, on a blank page, being told about four columns
            * he could not see.
            *

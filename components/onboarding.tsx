@@ -159,11 +159,12 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
         <div aria-hidden className="banner-grid absolute inset-0 opacity-50" />
         <div className="relative mx-auto flex max-w-3xl flex-wrap items-end justify-between gap-3">
           <div>
-            <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-400/80">
+            <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Bobi Labs · local-first
             </div>
-            <h1 className="text-2xl font-bold -tracking-[0.02em]">
-              Bobi<span className="text-emerald-400">·</span>Pursuit
+            <h1 className="flex items-center gap-2 text-2xl font-semibold -tracking-[0.02em]">
+              <img src="/brand/bobi-mark.svg" alt="" className="h-[1.3em] w-auto" />
+              Bobi-Pursuit
             </h1>
             {/* One line. The previous three sentences argued the product's
                 case at somebody who has not agreed to read anything yet — and
@@ -243,7 +244,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
           bar over a scrolling list is a known ghosting surface on iOS Safari:
           the blurred layer repaints out of step and paints a stale copy of the
           button beside the live one, which is exactly the doubled "Skip — use
-          the default track" the operator photographed. Not reproducible on
+          the default track" the maintainer photographed. Not reproducible on
           desktop Chrome, so this is a fix for the likeliest cause rather than
           one watched to work — it wants a look on his phone. The blur was
           decoration over an already-opaque bar; nothing is lost. */}
@@ -314,7 +315,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
  * otherwise — which is most people.
  *
  * ⚠️ **Keep this small.** The first attempt answered the same problem with a
- * full explainer screen you walked through, and the operator's verdict was
+ * full explainer screen you walked through, and the maintainer's verdict was
  * exactly right: *"this is just 10x the noise it was."* A cold visitor needs one
  * sentence of orientation, not a landing page — the wizard behind this box is
  * already good at explaining itself once you know what "it" is. If a future
@@ -352,7 +353,7 @@ function WelcomeDialog({ onClose }: { onClose: () => void }) {
           id="welcome-title"
           className="text-[24px] font-bold -tracking-[0.02em] text-foreground"
         >
-          Welcome to Bobi<span className="text-emerald-400">·</span>Pursuit 👋
+          Welcome to Bobi-Pursuit 👋
         </h2>
         <div className="mt-3 space-y-2.5 text-[16px] leading-relaxed text-foreground/90">
           <p>A web-based job hunt assistant and tracker.</p>
@@ -365,7 +366,7 @@ function WelcomeDialog({ onClose }: { onClose: () => void }) {
             whole hunt in one place.
           </p>
           {/* ⚠️ This line said "a phone is fine for checking in" and that was
-              simply untrue — the operator caught it. There is no sync and no
+              simply untrue — the maintainer caught it. There is no sync and no
               account: the board is in ONE browser's local storage, so opening
               the app on a phone hands you a different, empty board. Export and
               import is the only bridge, and that is a migration, not a check-in.
@@ -471,7 +472,7 @@ function StepTracks({
           They are gone because this is the door. Somebody who has clicked two
           checkboxes on their first thirty seconds with an unfamiliar tool has
           not earned four text fields, and the fields were what made a
-          three-screen wizard feel like paperwork — the operator's tester said
+          three-screen wizard feel like paperwork — the maintainer's tester said
           "too many steps" about a flow that has three. The presets are written
           to be good unedited; every one of these fields is in Settings, and the
           line below says so.

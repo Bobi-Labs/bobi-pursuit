@@ -7,7 +7,7 @@
  * different questions. Job Sites is "where could I look" — browsed once,
  * maybe twice. This is "the four searches I already tuned and come back to
  * every morning", which is a returning user's actual homepage. Burying the
- * second inside the first is what made the operator ask where saved searches
+ * second inside the first is what made the maintainer ask where saved searches
  * even were.
  *
  * **What this is not.** Nothing here runs a search, polls a board or notices a

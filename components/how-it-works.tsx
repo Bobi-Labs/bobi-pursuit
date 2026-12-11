@@ -224,7 +224,7 @@ export function CaptureRoutes({
       </div>
 
       {/* ── everything else, folded away ──
-          The operator's note was that offering three equal routes made the page
+          The maintainer's note was that offering three equal routes made the page
           read as a menu when only one of them is good, and he is right that the
           extension is the product. These are demoted rather than deleted: the
           bookmarklet is the only route on Safari, on mobile, and on a locked-down
@@ -276,7 +276,7 @@ function Faq({ q, children }: { q: string; children: ReactNode }) {
     <details className="group border-b border-border last:border-b-0">
       {/* Same marker and rotation as `MoreInfo`, deliberately. Three different
           disclosure glyphs had grown across the app for one interaction, which
-          the operator spotted as two boxes "trying to achieve the same thing"
+          the maintainer spotted as two boxes "trying to achieve the same thing"
           that did not look alike. The row layout stays different because a list
           of questions is not a standalone expander — it is the marker that has
           to be common, not the container. */}
@@ -300,7 +300,7 @@ function Body({ dense = false }: { dense?: boolean }) {
     <div className="space-y-5">
       {/* First, and it used to be last.
           This tab is where the tour's "Start using it" drops you, and the
-          operator's note was that the plugin links were not on the page. They
+          maintainer's note was that the plugin links were not on the page. They
           were — at the bottom, under five sections of prose, which for a person
           who has just been told to start is the same as not being there. The
           install is the only thing on this page that is an action; everything
@@ -443,7 +443,7 @@ function Body({ dense = false }: { dense?: boolean }) {
 
 
       {/* Answers to the same handful of questions, folded away.
-          The operator floated a whole FAQ tab. A fifth tab is permanent
+          The maintainer floated a whole FAQ tab. A fifth tab is permanent
           navigation weight for content read once, so this sits at the bottom of
           the manual instead — one line each until asked for, and easy to promote
           later if it turns out people hunt for it. */}

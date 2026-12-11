@@ -110,7 +110,7 @@ const fitTone = (n) => (n == null ? "" : n >= 70 ? "ok" : n >= 40 ? "warn" : "er
  * the button on every tab change while leaving the result untouched — so after
  * capturing a job and moving on you were looking at some unrelated page's title
  * with a success message from a different page sitting underneath it. The
- * operator's words: it is not clear if it did, or what it thinks it did.
+ * maintainer's words: it is not clear if it did, or what it thinks it did.
  *
  * Clearing on *every* tab event would be the obvious fix and it is wrong: the
  * `tabs.onUpdated` listener also fires for the page you are already on (a late
@@ -292,7 +292,7 @@ async function loadSummary() {
       row.className = "qitem";
       const tone = fitTone(it.fit);
       // Under MAX-of-three fit, the number alone is ambiguous — tag the
-      // best-matched profile so the operator knows WHY it scored high.
+      // best-matched profile so the user knows WHY it scored high.
       const tag = PROFILE_TAG[it.best_profile] || "";
       row.innerHTML =
         `<span class="ft ${tone}">${it.fit ?? "—"}</span>` +
@@ -323,7 +323,7 @@ async function loadSummary() {
 //
 // Ordered most-specific → least. First match wins, so a site-specific
 // container beats the generic <main> fallback. Selection always wins over
-// all of it — if the operator highlights the JD, we trust that.
+// all of it — if the user highlights the JD, we trust that.
 function extractJob() {
   // Single-line fields: collapse everything. Right for a title or a company.
   const clip = (s, n) => (s || "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -764,7 +764,7 @@ async function capture() {
       /* "Sent to Bobi-Pursuit" was a lie, and a specific one: in local mode
        * nothing is saved here at all. The extension opens the app's add form
        * with the fields filled in, and the job only exists once the user
-       * presses Save & score in that tab. The operator hit it immediately —
+       * presses Save & score in that tab. The maintainer hit it immediately —
        * capture, read "Sent", close the tab, and the job was never on the
        * board.
        *

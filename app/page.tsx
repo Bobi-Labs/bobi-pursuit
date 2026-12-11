@@ -1,4 +1,3 @@
-import { Familjen_Grotesk, Newsreader } from "next/font/google";
 import { Landing } from "@/components/landing";
 import "./landing.css";
 
@@ -28,28 +27,18 @@ const ROUTE_BEFORE_PAINT =
   "if(s||localStorage.getItem('pursuit.doc')){location.replace('/overview/'+s+h)}" +
   "}catch(e){}";
 
-// Theme contract (bobi-design): data-theme on <html>, localStorage "theme",
+// Theme contract: data-theme on <html>, localStorage "theme",
 // the device setting by default, set before paint so there's no flash.
 const THEME_BEFORE_PAINT =
   "try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){" +
   "t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}" +
   "document.documentElement.setAttribute('data-theme',t)}catch(e){}";
 
-/* Brand fonts via next/font, as the Bobi Labs kit does. It downloads them at
- * BUILD time and serves them from this site, which matters twice: the
- * production CSP is font-src 'self' (a Google Fonts <link> was blocked live on
- * 12-11 and fell back to system faces), and the exported app has to keep
- * working offline. Cost: a local build needs the network once. */
-const display = Familjen_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
-const read = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-read", display: "swap" });
-
 export default function Home() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: ROUTE_BEFORE_PAINT + THEME_BEFORE_PAINT }} />
-      <div className={display.variable + " " + read.variable}>
-        <Landing />
-      </div>
+      <Landing />
     </>
   );
 }

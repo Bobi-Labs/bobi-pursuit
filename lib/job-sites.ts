@@ -217,7 +217,7 @@ export const JOB_SITES: JobSite[] = [
     alerts: "both",
   },
   {
-    /* Added 2026-08-22 after the operator noticed it was missing. Figures
+    /* Added 2026-08-22 after the maintainer noticed it was missing. Figures
        below are what the site reported on the day, not marketing copy. */
     name: "Remote Rocketship",
     url: "https://www.remoterocketship.com/",

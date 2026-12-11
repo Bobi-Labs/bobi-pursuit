@@ -146,7 +146,7 @@ is stale — the whole point of the next section is that you can rebuild it in
 thirty seconds rather than trusting these numbers._
 
 **0.1.0 → 0.1.7 in one day**, which is worth knowing before you read that as
-churn: every bump but one came from the operator using the thing and finding
+churn: every bump but one came from the maintainer using the thing and finding
 something. Firefox turns a submission around in hours and Chrome does not, so
 the two drift apart constantly and this table is the only place that records it.
 

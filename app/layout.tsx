@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { Familjen_Grotesk, Newsreader } from "next/font/google";
 import "./globals.css";
+
+/* Brand fonts for the whole site, self-hosted by next/font (see globals.css). */
+const display = Familjen_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
+const read = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-read", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Bobi-Pursuit — your job hunt, organized and scored",
@@ -9,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${display.variable} ${read.variable}`}>
       {/* `overflow-x-hidden` is belt-and-braces: the shell is a `h-dvh` flex
           column whose only scrollers are internal, so the page itself should
           never scroll in either axis.

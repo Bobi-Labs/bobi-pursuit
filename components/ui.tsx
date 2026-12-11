@@ -438,7 +438,7 @@ export function HintCard({
  * Forty-eight words, three alternatives, and no order — the reader has to build
  * the sequence themselves before they can follow it. The same content as
  * `Get plugin → Open a job post → Click Add in the sidebar → See it in Pipeline`
- * is glanceable, and the operator's note was exactly that: people read snippets,
+ * is glanceable, and the maintainer's note was exactly that: people read snippets,
  * a paragraph explaining loses the attention.
  *
  * Wraps to a column on narrow screens, where the arrows turn to point down.
@@ -499,7 +499,7 @@ export function Steps({
  * Detail that is true, occasionally load-bearing, and not worth the space it
  * costs on first read.
  *
- * The operator's standing instruction, and it is a good default rather than a
+ * The maintainer's standing instruction, and it is a good default rather than a
  * one-off: **wherever the instinct is "we need to have that info", an expander
  * beats prose on the page.** The information survives for the person who wants
  * it; the person who does not gets a screen they can scan.
@@ -579,7 +579,7 @@ export function KanbanCol({
         {count === 0 ? (
           /* A card-shaped placeholder rather than a line of grey text.
            *
-           * The operator's instinct was to seed a real "Sample" card in every
+           * The maintainer's instinct was to seed a real "Sample" card in every
            * column and ask people to delete them. Same goal, and the goal is
            * right — an empty board teaches nothing, and four unexplained
            * columns is the moment a new user decides this is not for them.

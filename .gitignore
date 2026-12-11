@@ -35,7 +35,7 @@ CLAUDE.local.md
 **/.claude/settings.local.json
 **/.claude/*.local.json
 
-# operator workflow directories that have historically carried private material
+# local workflow directories that have historically carried private material
 .screenshots/
 .transcripts/
 .tmp/

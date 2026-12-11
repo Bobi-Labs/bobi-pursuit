@@ -15,71 +15,70 @@
  *      exactly three dependencies (next, react, react-dom). Nothing here uses
  *      `animate-in`; Tailwind's built-in `animate-pulse` covers the one place
  *      the dashboard animates.
- *   2. No `next/font` — a webfont fetched at build time is a network
- *      dependency in a build that must work offline, and a self-hosted copy is
- *      bytes a local-first tool shouldn't spend. The stacks below name Inter
- *      and JetBrains Mono first (users who have them get them), then fall back
- *      to the system UI / `ui-monospace` faces, which are metrically close
- *      enough that the dense 10–13px scale still reads correctly.
+ *   2. Fonts: the brand's Familjen Grotesk comes from next/font in layout.tsx,
+ *      downloaded at build time and served from this origin (the production
+ *      CSP allows only 'self'). The exported app still works offline; the
+ *      build needs the network once. Mono stays system.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #0a0f1a;
-  --foreground: #f0f4f8;
-  --card: #141c2b;
-  --card-foreground: #f0f4f8;
-  --popover: #1a2435;
-  --popover-foreground: #f0f4f8;
-  --primary: #22c55e;
-  --primary-foreground: #0a0f1a;
-  --secondary: #1a2435;
-  --secondary-foreground: #f0f4f8;
-  --muted: #0f1520;
-  --muted-foreground: #94a3b8;
-  --accent: #1a2435;
-  --accent-foreground: #f0f4f8;
+  /* Bobi Labs brand, dark (the Bobi Labs brand guide), applied
+     2026-12-11 so the app matches the landing. Ground, card, bone, muted and
+     rule are the brand's own values; elevated, popover and border-focus are
+     steps between them. Pad green is the one accent. Semantic colours (info,
+     warning, destructive, chart) are kept: they carry meaning, not brand. */
+  --background: #2b1610;
+  --foreground: #e9d6bf;
+  --card: #24110b;
+  --card-foreground: #e9d6bf;
+  --popover: #38200f;
+  --popover-foreground: #e9d6bf;
+  --primary: #96d28c;
+  --primary-foreground: #2b1610;
+  --secondary: #38200f;
+  --secondary-foreground: #e9d6bf;
+  --muted: #24110b;
+  --muted-foreground: #c9a98c;
+  --accent: #38200f;
+  --accent-foreground: #e9d6bf;
   --destructive: #ef4444;
-  --destructive-foreground: #f0f4f8;
-  --border: #1e2d42;
-  --input: #1e2d42;
-  --ring: #22c55e;
-  --chart-1: #22c55e;
+  --destructive-foreground: #e9d6bf;
+  --border: #5a3424;
+  --input: #5a3424;
+  --ring: #96d28c;
+  --chart-1: #96d28c;
   --chart-2: #3b82f6;
   --chart-3: #f59e0b;
   --chart-4: #8b5cf6;
   --chart-5: #ef4444;
   --radius: 0.5rem;
-  --sidebar: #0f1520;
-  --sidebar-foreground: #f0f4f8;
-  --sidebar-primary: #22c55e;
-  --sidebar-primary-foreground: #0a0f1a;
-  --sidebar-accent: rgba(34, 197, 94, 0.12);
-  --sidebar-accent-foreground: #22c55e;
-  --sidebar-border: #1e2d42;
-  --sidebar-ring: #22c55e;
+  --sidebar: #24110b;
+  --sidebar-foreground: #e9d6bf;
+  --sidebar-primary: #96d28c;
+  --sidebar-primary-foreground: #2b1610;
+  --sidebar-accent: rgba(150, 210, 140, 0.12);
+  --sidebar-accent-foreground: #96d28c;
+  --sidebar-border: #5a3424;
+  --sidebar-ring: #96d28c;
   --warning: #f59e0b;
   --info: #3b82f6;
   --purple: #8b5cf6;
-  --surface: #0f1520;
-  --elevated: #1a2435;
-  --border-focus: #2a3f5f;
-  --text-bright: #f0f4f8;
-  --text-body: #94a3b8;
-  /* Was #475569, which measured 2.25:1 against --card and 2.53:1 against
-     --background. That is a clear WCAG AA failure (4.5:1) and below even the
-     3:1 large-text floor, and it is used in ~18 places for genuine helper
-     text. #7b8a9e measures 4.85:1 on card while staying visibly dimmer than
-     --text-body (#94a3b8, 6.65:1), so the hierarchy that made this token
-     worth having survives. Do not darken it again without measuring. */
-  --text-muted: #7b8a9e;
-  --primary-glow: rgba(34, 197, 94, 0.12);
+  --surface: #24110b;
+  --elevated: #38200f;
+  --border-focus: #7a4a34;
+  --text-bright: #e9d6bf;
+  --text-body: #c9a98c;
+  /* Third text step for hints. Must stay >= 4.5:1 on --card; measured by the
+     contrast audit before shipping. Do not darken without measuring. */
+  --text-muted: #b0907a;
+  --primary-glow: rgba(150, 210, 140, 0.12);
 }
 
 @theme inline {
   --font-sans:
-    "Inter", "Inter var", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    var(--font-display), "Inter", "Inter var", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     "JetBrains Mono", ui-monospace, "SFMono-Regular",
@@ -186,24 +185,23 @@
  *  card's `shadow-[0_0_0_1px_rgba(34,197,94,0.15),_0_0_14px_-6px_...]`. */
 @utility glow-primary {
   box-shadow:
-    0 0 0 1px rgba(34, 197, 94, 0.15),
-    0 0 14px -6px rgba(34, 197, 94, 0.4);
+    0 0 0 1px rgba(150, 210, 140, 0.18),
+    0 0 14px -6px rgba(150, 210, 140, 0.4);
 }
 
 /** The generated banner backdrop behind the app header — a themed mesh
  *  gradient, no image asset. Applied to an `aria-hidden` layer. */
 @utility banner-mesh {
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(34, 197, 94, 0.16), transparent 45%),
-    radial-gradient(120% 140% at 100% 0%, rgba(59, 130, 246, 0.14), transparent 50%),
-    linear-gradient(180deg, rgba(20, 28, 43, 0.85), rgba(10, 15, 26, 0.95));
+    radial-gradient(120% 140% at 0% 0%, rgba(196, 106, 60, 0.14), transparent 45%),
+    linear-gradient(180deg, rgba(36, 17, 11, 0.85), rgba(43, 22, 16, 0.95));
 }
 
 /** The faint grid that sits on top of the mesh, faded out downward. */
 @utility banner-grid {
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(233, 214, 191, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 214, 191, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: linear-gradient(180deg, black, transparent);
 }

@@ -6,7 +6,7 @@
  * WHY A GATE AND NOT A RESPONSIVE PASS
  * ------------------------------------
  * A responsive pass shipped first — measured at 375px, fixed every truncation
- * and every off-screen tab — and the operator's verdict on a real phone was
+ * and every off-screen tab — and the maintainer's verdict on a real phone was
  * still "it's really bad… it's never going to work there". He is right, and the
  * reason is not layout:
  *
@@ -30,7 +30,7 @@
  * ⚠️ **There is no "continue anyway", and that was a deliberate reversal.**
  * This screen shipped with one, on the reasoning that somebody might already
  * have a board in this browser and a hard block would strand their data. The
- * operator overruled it on two grounds, both stronger:
+ * maintainer overruled it on two grounds, both stronger:
  *
  *  1. The product launched days ago and nobody has a board on a phone. The
  *     population the escape hatch protected is empty.
@@ -72,11 +72,12 @@ export function DesktopGate() {
        user cannot see. This scrolls itself. */
     <div className="fixed inset-0 z-[100] overflow-y-auto bg-background px-5 py-10 text-foreground">
       <div className="mx-auto max-w-md">
-        <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-400/80">
+        <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Bobi Labs · local-first
         </div>
-        <h1 className="text-[26px] font-bold -tracking-[0.02em]">
-          Bobi<span className="text-emerald-400">·</span>Pursuit
+        <h1 className="flex items-center gap-2 text-[26px] font-semibold -tracking-[0.02em]">
+          <img src="/brand/bobi-mark.svg" alt="" className="h-[1.3em] w-auto" />
+          Bobi-Pursuit
         </h1>
 
         <div className="mt-5 rounded-[14px] border border-amber-500/30 bg-amber-500/[0.07] p-4">

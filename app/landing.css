@@ -1,0 +1,98 @@
+/* The landing at `/` (variant B, picked 12-11). Scoped under .mk so none of it
+ * reaches the app, which keeps its own tokens in globals.css.
+ *
+ * BOBI LABS BRAND (source: C:/dev/bobilabs-dev/docs/brand/README.md and that
+ * site's app/globals.css, the estate's single brand source since 2026-12-11).
+ * Values copied, not adapted. Two rules shape how they're used:
+ *   - Terracotta is the rare accent and NEVER the words; it lives in the mark's
+ *     leaf. So nothing on this page is terracotta.
+ *   - The winning row's priority is marked with the mark's pad green, the part
+ *     of the mark that means the light, as an underline. Words and numbers stay
+ *     ink, so contrast never rests on the accent. */
+.mk {
+  --paper: #efe3d4;
+  --sheet: #e8d9c6;
+  --ink: #2b1610;
+  --ink-2: #6b4a3a;
+  --rule: #cdb7a0;
+  --lit: #38844a;        /* brand pad, light ground */
+  --display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+  --read: "Newsreader", Georgia, serif;
+
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-feature-settings: "tnum" 1;
+}
+html[data-theme="dark"] .mk {
+  --paper: #2b1610;
+  --sheet: #24110b;
+  --ink: #e9d6bf;
+  --ink-2: #c9a98c;
+  --rule: #5a3424;
+  --lit: #96d28c;        /* brand pad, dark ground */
+}
+
+.mk-frame { max-width: 1180px; margin: 0 auto; padding: 28px 32px 48px; }
+
+/* Header and the lockup: mark box ~1.45x the words, gap ~0.55x, words 700
+   at small size with -0.01em tracking, in the text colour. */
+.mk-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.mk-brand {
+  display: inline-flex; align-items: center; gap: 0.55em;
+  font-weight: 700; font-size: 20px; letter-spacing: -0.01em;
+}
+.mk-brand img { width: 1.45em; height: 1.45em; }
+.mk-mark-dark { display: none; }
+html[data-theme="dark"] .mk-mark-dark { display: block; }
+html[data-theme="dark"] .mk-mark-light { display: none; }
+.mk-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.mk-nav a { color: var(--ink-2); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.mk-nav a:hover { color: var(--ink); text-decoration: underline; }
+.mk-nav a:focus-visible, .mk-btn:focus-visible { outline: 3px solid var(--lit); outline-offset: 3px; border-radius: 4px; }
+
+.mk-hero { margin-top: 64px; }
+.mk-h1 {
+  font-weight: 600; /* brand: 600 at display sizes */
+  letter-spacing: -0.02em; /* brand: -0.02em at display */
+  margin: 0;
+}
+.mk-formula { font-size: clamp(44px, 8.6vw, 116px); line-height: 0.95; }
+.mk-lede {
+  font-family: var(--read); /* brand: Newsreader for reading text */
+  font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 40ch; margin: 18px 0 0;
+}
+
+.mk-rows { margin-top: 40px; border-top: 1.5px solid var(--ink); max-width: 760px; }
+.mk-r {
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 58px); gap: 8px;
+  align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule);
+}
+.mk-r-name { min-width: 0; }
+.mk-title { display: block; font-weight: 600; font-size: 15px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-co { display: block; font-size: 13px; color: var(--ink-2); }
+.mk-score { text-align: right; font-weight: 500; font-size: 17px; }
+.mk-score small { display: block; font-weight: 500; font-size: 11px; color: var(--ink-2); }
+.mk-score-lit { font-weight: 700; }
+.mk-r:first-child .mk-score-lit { box-shadow: inset 0 -3px 0 var(--lit); }
+
+.mk-more { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+
+.mk-cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.mk-btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+  border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none;
+  border: 1.5px solid var(--ink);
+}
+.mk-btn-primary { background: var(--ink); color: var(--paper); }
+.mk-btn-primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.mk-btn-quiet { color: var(--ink); background: transparent; }
+.mk-btn-quiet:hover { background: var(--sheet); }
+.mk-cta + .mk-more { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .mk-frame { padding: 20px 16px 36px; }
+  .mk-hero { margin-top: 40px; }
+  .mk-nav { gap: 0 18px; }
+}

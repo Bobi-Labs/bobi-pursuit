@@ -142,7 +142,7 @@ const TABS: FolderTab<TabKey>[] = [
  * for; the tab key stays `studio` so nothing else in this file has to change.
  */
 const TAB_PATH: Record<TabKey, string> = {
-  overview: "/",
+  overview: "/overview/",
   pipeline: "/pipeline/",
   studio: "/jobstudio/",
   jobsites: "/jobsites/",

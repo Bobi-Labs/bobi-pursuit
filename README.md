@@ -5,10 +5,10 @@
 **A local-first job pipeline.** Capture postings from anywhere, triage them on a
 board, and score them against *your* profile instead of reading every one.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
-[![Next.js](https://img.shields.io/badge/Next.js-16-000.svg)](https://nextjs.org)
-[![No backend](https://img.shields.io/badge/backend-none-22c55e.svg)](#your-data)
-[![Data](https://img.shields.io/badge/your%20data-stays%20in%20your%20browser-22c55e.svg)](#your-data)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2b1610.svg?labelColor=6b4a3a)](./LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-2b1610.svg?labelColor=6b4a3a)](https://nextjs.org)
+[![No backend](https://img.shields.io/badge/backend-none-2b1610.svg?labelColor=6b4a3a)](#your-data)
+[![Data](https://img.shields.io/badge/your%20data-stays%20in%20your%20browser-2b1610.svg?labelColor=6b4a3a)](#your-data)
 
 ### [→ Try it now](https://pursuit.bobilabs.dev)
 

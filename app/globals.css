@@ -131,6 +131,18 @@
   --color-text-muted: var(--text-muted);
 }
 
+/* Tailwind's emerald scale, re-pointed at the brand's pad green (#96d28c).
+   The components carry about 55 emerald-* classes for "good" states (fit
+   rings, free chips, check marks); one override here moves them all to the
+   brand rather than rewriting each class. 500 is the exact pad green; the
+   lighter steps are it mixed toward bone, for text on the dark ground. */
+@theme {
+  --color-emerald-200: #d6edcf;
+  --color-emerald-300: #bfe3b6;
+  --color-emerald-400: #a9dba0;
+  --color-emerald-500: #96d28c;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -181,8 +193,7 @@
  * two things below, which are used often enough (and are fiddly enough) to
  * earn a name rather than being re-typed as arbitrary values. */
 
-/** The emerald ring/glow a high-fit card wears. Matches the upstream kanban
- *  card's `shadow-[0_0_0_1px_rgba(34,197,94,0.15),_0_0_14px_-6px_...]`. */
+/** The pad-green ring/glow a high-fit card wears. */
 @utility glow-primary {
   box-shadow:
     0 0 0 1px rgba(150, 210, 140, 0.18),

@@ -347,7 +347,7 @@ function WelcomeDialog({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-labelledby="welcome-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-[16px] border border-emerald-500/30 bg-card p-6 shadow-[0_0_80px_-16px_rgba(16,185,129,0.55)] ring-1 ring-emerald-400/20"
+        className="w-full max-w-lg rounded-[16px] border border-emerald-500/30 bg-card p-6 shadow-[0_0_80px_-16px_rgba(150,210,140,0.45)] ring-1 ring-emerald-400/20"
       >
         <h2
           id="welcome-title"
